@@ -8,13 +8,15 @@
     "type" : "java.util.Date"
   }, {
     "name" : "azureBlobStorageBean",
-    "type" : "com.axonivy.connector.azure.blob.internal.bean.AzureBlobStorageBean"
+    "type" : "com.axonivy.connector.azure.blob.internal.bean.AzureBlobStorageBean",
+    "modifiers" : [ ]
   }, {
     "name" : "isSuccess",
     "type" : "Boolean"
   }, {
     "name" : "blobItems",
-    "type" : "List<com.axonivy.connector.azure.blob.model.BlobItem>"
+    "type" : "List<com.axonivy.connector.azure.blob.model.BlobItem>",
+    "modifiers" : [ ]
   }, {
     "name" : "blobName",
     "type" : "String"
@@ -35,7 +37,8 @@
     "type" : "String"
   }, {
     "name" : "content",
-    "type" : "java.io.InputStream"
+    "type" : "java.io.InputStream",
+    "modifiers" : [ ]
   }, {
     "name" : "functionName",
     "type" : "String"
