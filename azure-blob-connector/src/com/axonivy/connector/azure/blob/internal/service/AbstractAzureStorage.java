@@ -96,11 +96,18 @@ abstract class AbstractAzureStorage {
 		return new RuntimeException(message);
 	}
 
+	/**
+	 * Logs a call that failed without an exception (the caller only gets false, null or an empty string).
+	 */
 	protected void logFailedCall(String operation, String blobName, Response response) {
 		Ivy.log().warn("{0} of blob {1} failed. HttpStatus {2}{3}", operation, blobName,
 				String.valueOf(response.getStatus()), errorDetails(response));
 	}
 
+	/**
+	 * The Azure error code and the body of a failed response, e.g. CannotVerifyCopySource. The status alone
+	 * does not tell why Azure refused the request. Reads the entity of the response.
+	 */
 	protected String errorDetails(Response response) {
 		return String.format(ERROR_DETAILS_MGS, response.getHeaderString(MSHeader.X_MS_ERROR_CODE), readBody(response));
 	}

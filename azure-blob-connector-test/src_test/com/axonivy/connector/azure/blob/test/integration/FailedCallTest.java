@@ -23,6 +23,7 @@ import ch.ivyteam.ivy.environment.IvyTest;
 @IvyTest
 public class FailedCallTest extends AbstractIntegrationTest {
 
+	// More failed calls than connections in the pool of the REST client (Ivy default: 5)
 	private static final int FAILED_CALLS = 10;
 
 	private static StorageService storageService = null;
@@ -33,6 +34,10 @@ public class FailedCallTest extends AbstractIntegrationTest {
 		storageService = new AzureBlobStorageService(getCredential(), TEST_CONTAINER);
 	}
 
+	/**
+	 * A response that is not closed keeps its pooled connection. Without closing, the calls after the pool is
+	 * exhausted wait forever for a connection, and the timeout interrupts the test.
+	 */
 	@Test
 	@Timeout(value = 60, unit = TimeUnit.SECONDS)
 	void shouldReleaseConnectionOfFailedCalls() throws Exception {

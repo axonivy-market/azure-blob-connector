@@ -37,6 +37,9 @@ public class AzureStorageBlobService extends AbstractAzureStorage {
 		this.ivyClient = new AzureStorageBlobClient(authManager);
 	}
 
+	// Every Response is closed: an unclosed response keeps its pooled connection, and once the pool is
+	// exhausted every further call waits forever.
+
 	public String upload(String blobName, String contentBody) {
 		Map<String, String> headers = createUploadHeader(false);
 
@@ -90,6 +93,10 @@ public class AzureStorageBlobService extends AbstractAzureStorage {
 		}
 	}
 
+	/**
+	 * @return false if the blob was not deleted. A blob that does not exist (404) is not logged here: whether
+	 *         that is an error is up to the caller.
+	 */
 	public boolean delete(String blobName) {
 		Map<String, String> headers = new HashMap<>();
 		headers.put(MSHeader.X_MS_DELETE_SNAPSHOTS, DeleteSnapshotsOptionType.INCLUDE.getValue());
@@ -130,6 +137,7 @@ public class AzureStorageBlobService extends AbstractAzureStorage {
 				BlobItem blobItem = BlobItem.Builder.builder().name(blobName).url(url).build();
 				return blobItem;
 			}
+			// 404 is the normal answer of exists() for a missing blob
 			if (!isHttpNotFound(response)) {
 				logFailedCall("Get", blobName, response);
 			}
