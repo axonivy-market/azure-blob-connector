@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import javax.ws.rs.core.Response;
+import jakarta.ws.rs.core.Response;
 
 import com.axonivy.connector.azure.blob.internal.auth.Credential;
 import com.axonivy.connector.azure.blob.internal.client.AuthorizationManager;
