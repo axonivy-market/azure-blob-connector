@@ -6,7 +6,7 @@ import java.util.List;
 
 import org.primefaces.model.file.UploadedFile;
 
-abstract class AbstractDemoBean {
+public abstract class AbstractDemoBean {
 	protected String url;
 	protected String localPath;
 	protected UploadedFile uploadedFile;
@@ -190,4 +190,3 @@ abstract class AbstractDemoBean {
 		this.uploadToFolderByURL = uploadToFolderByURL;
 	}
 }
-
